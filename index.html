@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>19th Birthday - Royal Celebration</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        :root {
+            --royal-gold: #d4af37;
+            --royal-blue: #1a2a6c;
+            --parchment: #fffdf5;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background-color: #f4f1ea;
+            overflow-x: hidden;
+        }
+
+        nav {
+            background: var(--royal-blue);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav button, .action-btn {
+            background: none;
+            border: 1px solid var(--royal-gold);
+            color: var(--royal-gold);
+            padding: 10px 25px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-variant: small-caps;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        nav button:hover, .action-btn:hover {
+            background: var(--royal-gold);
+            color: white;
+        }
+
+        .page-container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-top: 4px solid var(--royal-gold);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .native-text {
+            font-size: 1.6rem;
+            display: block;
+            margin: 15px 0;
+            color: var(--royal-blue);
+        }
+
+        .royal-container {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: var(--parchment);
+            border: 12px double var(--royal-gold);
+            position: relative;
+        }
+
+        .yupp-text {
+            font-size: 4rem;
+            color: var(--royal-blue);
+            z-index: 10;
+        }
+
+        .signature {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-family: 'Courier New', monospace;
+            color: var(--royal-gold);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .star {
+            position: absolute;
+            background: var(--royal-gold);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: fall infinite linear;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useMemo } = React;
+
+        const languages = [
+            { lang: "Tamil", wish: "இனிய பிறந்த நாள் வாழ்த்துக்கள்", mean: "Sweet birthday greetings" },
+            { lang: "Kannada", wish: "ಜನ್ಮದಿನದ ಶುಭಾಶಯಗಳು", mean: "Auspicious birthday wishes" },
+            { lang: "Marathi", wish: "वाढदिवसाच्या हार्दिक शुभेच्छा", mean: "Heartfelt birthday wishes" },
+            { lang: "Telugu", wish: "పుట్టినరోజు శుభాకాంక్షలు", mean: "Birthday greetings" },
+            { lang: "Malayalam", wish: "ജന്മദിനാശംസകൾ", mean: "Birthday wishes" },
+            { lang: "French", wish: "Joyeux anniversaire", mean: "Happy birthday" },
+            { lang: "Japanese", wish: "お誕生日おめでとう", mean: "Congratulations on your birthday" },
+            { lang: "Spanish", wish: "¡Feliz cumpleaños!", mean: "Happy birthday" },
+            { lang: "German", wish: "Alles Gute zum Geburtstag", mean: "All the best" },
+            { lang: "Italian", wish: "Buon compleanno", mean: "Good birthday" },
+            { lang: "Hindi", wish: "जन्मदिन की शुभकामनाएं", mean: "Good wishes" },
+            { lang: "Arabic", wish: "عيد ميلاد سعيد", mean: "Happy birthday" },
+            { lang: "Korean", wish: "생일 축하해요", mean: "Congratulations" },
+            { lang: "Portuguese", wish: "Feliz aniversário", mean: "Happy anniversary" },
+            { lang: "Russian", wish: "С днем рождения", mean: "With the day of birth" },
+            { lang: "Dutch", wish: "Gefeliciteerd", mean: "Congratulations" },
+            { lang: "Greek", wish: "Χρόνια πολλά", mean: "Many years" },
+            { lang: "Bengali", wish: "শুভ জন্মদিন", mean: "Auspicious birthday" },
+            { lang: "Mandarin", wish: "生日快乐", mean: "Birthday happy" }
+        ];
+
+        const Stars = () => {
+            const starElements = useMemo(() => Array.from({ length: 40 }).map((_, i) => ({
+                id: i,
+                left: Math.random() * 100 + '%',
+                delay: Math.random() * 5 + 's',
+                duration: Math.random() * 3 + 3 + 's',
+                size: Math.random() * 15 + 10 + 'px'
+            })), []);
+
+            return <div style={{position:'absolute', top:0, left:0, width:'100%', height:'100%', overflow:'hidden', pointerEvents:'none'}}>
+                {starElements.map(s => <div key={s.id} className="star" style={{left: s.left, animationDelay: s.delay, animationDuration: s.duration, width: s.size, height: s.size}} />)}
+            </div>;
+        };
+
+        function App() {
+            const [page, setPage] = useState('home');
+
+            return (
+                <div>
+                    <nav>
+                        <button onClick={() => setPage('home')}>Home</button>
+                        <button onClick={() => setPage('wishes')}>19 Wishes</button>
+                        <button onClick={() => setPage('final')}>Final Page</button>
+                    </nav>
+
+                    <div className="page-container">
+                        {page === 'home' && (
+                            <div style={{marginTop: '15vh'}}>
+                                <h1>⚜️ A Royal 19th Birthday ⚜️</h1>
+                                <button className="action-btn" onClick={() => setPage('wishes')}>Enter Gallery</button>
+                            </div>
+                        )}
+
+                        {page === 'wishes' && (
+                            <div>
+                                <h2>19 Languages of Joy</h2>
+                                <div className="wishes-grid">
+                                    {languages.map((l, i) => (
+                                        <div key={i} className="card">
+                                            <strong>{l.lang}</strong>
+                                            <span className="native-text">{l.wish}</span>
+                                            <span className="meaning">"{l.mean}"</span>
+                                        </div>
+                                    ))}
+                                </div>
+                                {/* NEW NAVIGATION BUTTON ON SECOND PAGE */}
+                                <button className="action-btn" onClick={() => setPage('final')}>Go to Final Message ✨</button>
+                            </div>
+                        )}
+
+                        {page === 'final' && (
+                            <div className="royal-container">
+                                <Stars />
+                                <h1 className="yupp-text">Happy birthday Yupp 😄</h1>
+                                <div className="signature">By Prabhu</div>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
